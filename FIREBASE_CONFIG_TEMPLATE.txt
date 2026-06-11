@@ -1,0 +1,47 @@
+// Firebase Configuration Template
+// 📋 كيفية الحصول على هذه القيم:
+// 1. اذهب إلى https://console.firebase.google.com
+// 2. اختر مشروعك
+// 3. Settings ⚙️ (أسفل اليسار)
+// 4. Project Settings
+// 5. ستجد firebaseConfig
+
+// ⚠️ IMPORTANT: استبدل هذه القيم بقيمك الحقيقية!
+
+const firebaseConfig = {
+  // API Key - تجده في Project Settings
+  apiKey: "YOUR_API_KEY_HERE",
+  
+  // Auth Domain - subdomain من Firebase project
+  authDomain: "your-project-id.firebaseapp.com",
+  
+  // Project ID - ID المشروع الخاص بك
+  projectId: "your-project-id",
+  
+  // Storage Bucket - للصور والملفات
+  storageBucket: "your-project-id.appspot.com",
+  
+  // Messaging Sender ID - للإخطارات (اختياري هنا)
+  messagingSenderId: "your-sender-id",
+  
+  // App ID - معرف التطبيق
+  appId: "1:your-sender-id:web:your-app-id"
+};
+
+// مثال من Firebase Console يبدو هكذا:
+/*
+const firebaseConfig = {
+  apiKey: "AIzaSyC5xK8pL9mN2oP3qR4sT5uV6wX7yZ8aB9c",
+  authDomain: "devhub-smart-home.firebaseapp.com",
+  projectId: "devhub-smart-home",
+  storageBucket: "devhub-smart-home.appspot.com",
+  messagingSenderId: "123456789012",
+  appId: "1:123456789012:web:abcdef1234567890abcdef"
+};
+*/
+
+// ✅ الخطوات:
+// 1. انسخ كود firebaseConfig من Firebase Console
+// 2. استبدل كل القيم أعلاه
+// 3. احفظ الملف
+// 4. الموقع سيعمل تلقائياً!

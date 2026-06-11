@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevHub | مساحة الإدارة</title>
+  <meta name="description" content="لوحة الإدارة الخاصة بالموقع، وفيها تسجيل دخول منفصل وإضافة مشاريع وتحديثات ورفع صور.">
+  <meta name="theme-color" content="#08131f">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+  <!-- Firebase Config & Service -->
+  <script defer src="firebase-config.js"></script>
+  <script defer src="firebase-service.js"></script>
+  <!-- App with Firebase -->
+  <script defer src="app-firebase.js"></script>
+</head>
+<body data-page="admin" class="admin-shell">
+  <header class="container admin-topbar">
+    <div class="login-brand">
+      <span class="brand-mark">D</span>
+      <div>
+        <strong>DevHub</strong>
+        <small>لوحة الإدارة الخاصة</small>
+      </div>
+    </div>
+
+    <div class="admin-top-actions">
+      <span class="admin-badge">مساحة خاصة بك فقط</span>
+      <a class="button button-secondary" href="index.html">عرض الموقع العام</a>
+      <button id="admin-logout" class="button button-secondary" type="button">تسجيل خروج</button>
+    </div>
+  </header>
+
+  <main class="container admin-layout">
+    <aside class="admin-sidebar">
+      <span class="eyebrow">لوحة التحكم</span>
+      <h1>مساحتك الخاصة لإدارة المشاريع</h1>
+      <p class="helper-note">من هنا تضيفين مشاريع جديدة، وترفعين صورًا، وتنشرين التحديثات التي ستظهر للعميل في الصفحات العامة فقط.</p>
+
+      <div id="admin-flash"></div>
+
+      <div class="admin-summary-grid">
+        <div class="stat-card">
+          <strong id="admin-total-projects">0</strong>
+          <span>مشروع مسجل</span>
+        </div>
+        <div class="stat-card">
+          <strong id="admin-total-updates">0</strong>
+          <span>تحديث منشور</span>
+        </div>
+        <div class="stat-card">
+          <strong id="admin-latest-edit">غير محدد</strong>
+          <span>آخر تعديل</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>المشاريع الحالية</h2>
+        <div id="admin-projects-list" class="mini-list"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>آخر تحديث</h2>
+        <div id="admin-latest-update"></div>
+      </div>
+    </aside>
+
+    <section class="admin-main">
+      <section id="admin-login-card" class="login-card glass-card">
+        <div class="login-brand">
+          <span class="brand-mark">D</span>
+          <div>
+            <strong>DevHub</strong>
+            <small>لوحة الإدارة الخاصة</small>
+          </div>
+        </div>
+
+        <span class="eyebrow">دخول خاص بالمطور</span>
+        <h1>تسجيل الدخول إلى لوحة الإدارة</h1>
+        <p>هذه المساحة لك فقط. الزائر لا يرى أي من هذه الأدوات ولا يستطيع النشر أو التعديل.</p>
+
+        <form id="admin-login-form" class="form-grid">
+          <div class="field">
+            <label for="admin-email">البريد الإلكتروني</label>
+            <input id="admin-email" name="email" type="email" placeholder="your-email@gmail.com">
+          </div>
+          <div class="field">
+            <label for="admin-password">كلمة المرور</label>
+            <input id="admin-password" name="password" type="password" placeholder="••••••••">
+          </div>
+          <button class="button button-primary button-full" type="submit">دخول اللوحة</button>
+        </form>
+
+        <p class="helper-note">⚠️ تحديث مهم: يتم استخدام Firebase الآن. استخدمي بريدك الإلكتروني وكلمة المرور المسجلة في Firebase.</p>
+      </section>
+
+      <div id="admin-dashboard" hidden class="admin-dashboard">
+        <article class="admin-panel glass-card">
+          <div class="section-head section-head-inline">
+            <div>
+              <span class="eyebrow eyebrow-inline">إضافة مشروع جديد</span>
+              <h2>أنشئي صفحة مشروع مستقلة</h2>
+            </div>
+            <p>إذا أضفتِ مشروعًا جديدًا فسيظهر في صفحة المشاريع، وله صفحة خاصة للصور والتحديثات.</p>
+          </div>
+
+          <form id="admin-create-project-form" class="form-grid">
+            <div class="form-grid two-columns">
+              <div class="field">
+                <label for="admin-project-title">عنوان المشروع</label>
+                <input id="admin-project-title" name="title" type="text" placeholder="مثال: مشروع المنزل المتصل">
+              </div>
+              <div class="field">
+                <label for="admin-project-slug">المعرّف / slug</label>
+                <input id="admin-project-slug" name="slug" type="text" placeholder="مثال: smart-home">
+                <p class="helper-note">إذا تركته فارغًا سيُولَّد تلقائيًا، لكن يمكنك تعديله يدويًا إذا أردتِ.</p>
+              </div>
+            </div>
+
+            <div class="form-grid two-columns">
+              <div class="field">
+                <label for="admin-project-category">التصنيف</label>
+                <input id="admin-project-category" name="category" type="text" placeholder="مثال: أنظمة ذكية">
+              </div>
+              <div class="field">
+                <label for="admin-project-status">الحالة</label>
+                <select id="admin-project-status" name="status">
+                  <option>قيد التنفيذ</option>
+                  <option>منجز</option>
+                  <option>مراجعة</option>
+                  <option>متوقف مؤقتًا</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid two-columns">
+              <div class="field">
+                <label for="admin-project-progress">نسبة التقدم</label>
+                <input id="admin-project-progress" name="progress" type="number" min="0" max="100" value="0">
+              </div>
+              <div class="field">
+                <label for="admin-cover-image">صورة الغلاف</label>
+                <input id="admin-cover-image" name="coverImage" type="file" accept="image/*">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="admin-project-summary">ملخص قصير</label>
+              <textarea id="admin-project-summary" name="summary" placeholder="وصف مختصر يظهر في بطاقات المشاريع"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="admin-project-description">الوصف الكامل</label>
+              <textarea id="admin-project-description" name="description" placeholder="تفاصيل المشروع التي ستظهر داخل صفحة المشروع"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="admin-gallery-images">صور إضافية للمشروع</label>
+              <input id="admin-gallery-images" name="galleryImages" type="file" accept="image/*" multiple>
+              <p class="helper-note">يمكنك رفع أكثر من صورة، وسيظهر أول ملف كغلاف إذا تركتِ الغلاف فارغًا.</p>
+            </div>
+
+            <div class="hero-actions">
+              <button id="admin-project-submit" class="button button-primary" type="submit">حفظ المشروع</button>
+              <button id="admin-cancel-edit" class="button button-secondary" type="button" hidden>إلغاء التعديل</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="admin-panel glass-card">
+          <div class="section-head section-head-inline">
+            <div>
+              <span class="eyebrow eyebrow-inline">إضافة تحديث جديد</span>
+              <h2>انشري تحديثًا لمشروع موجود</h2>
+            </div>
+            <p>هذا التحديث سيظهر في صفحة المشروع العامة فقط، بينما الزائر لا يستطيع الإضافة من جانبه.</p>
+          </div>
+
+          <form id="admin-add-update-form" class="form-grid">
+            <div class="form-grid two-columns">
+              <div class="field">
+                <label for="admin-update-project">المشروع</label>
+                <select id="admin-update-project" name="projectSlug"></select>
+              </div>
+              <div class="field">
+                <label for="admin-update-status">الحالة</label>
+                <select id="admin-update-status" name="updateStatus">
+                  <option>قيد التنفيذ</option>
+                  <option>منجز</option>
+                  <option>مراجعة</option>
+                  <option>متوقف مؤقتًا</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid two-columns">
+              <div class="field">
+                <label for="admin-update-title">عنوان التحديث</label>
+                <input id="admin-update-title" name="updateTitle" type="text" placeholder="مثال: تركيب وحدة جديدة">
+              </div>
+              <div class="field">
+                <label for="admin-update-progress">نسبة التقدم الحالية</label>
+                <input id="admin-update-progress" name="updateProgress" type="number" min="0" max="100" placeholder="اختياري">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="admin-update-note">وصف التحديث</label>
+              <textarea id="admin-update-note" name="updateNote" placeholder="اشرحي ما تم تنفيذه أو ما ظهر للعميل"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="admin-update-images">صور مرفقة للتحديث</label>
+              <input id="admin-update-images" name="updateImages" type="file" accept="image/*" multiple>
+            </div>
+
+            <button class="button button-primary" type="submit">نشر التحديث</button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="إغلاق المعاينة">×</button>
+      <img id="lightbox-image" src="" alt="">
+      <div class="lightbox-meta">
+        <div>
+          <strong id="lightbox-title">صورة المشروع</strong>
+          <p id="lightbox-caption">معاينة تفصيلية للصورة المختارة.</p>
+        </div>
+        <span class="lightbox-hint">اضغط خارج النافذة أو على زر الإغلاق</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

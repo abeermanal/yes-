@@ -1,0 +1,181 @@
+🗄️ FIRESTORE DATABASE SCHEMA
+============================
+
+عندما تنشئ Firestore Database، البيانات تُنظم هكذا:
+
+📁 Collection: "projects"
+│
+└─📄 Document: auto-generated-id
+   ├─ id: string (معرف فريد)
+   ├─ slug: string (للـ URL: "smart-home")
+   ├─ title: string ("مشروع البيت الذكي")
+   ├─ category: string ("أنظمة ذكية")
+   ├─ status: string ("قيد التنفيذ" / "منجز" / "متوقف" / "مراجعة")
+   ├─ progress: number (0-100 للنسبة المئوية)
+   ├─ summary: string (ملخص قصير)
+   ├─ description: string (وصف طويل)
+   ├─ coverImage: string (URL من Firebase Storage)
+   ├─ gallery: array (مصفوفة URLs)
+   │  ├─ [0]: "https://firebasestorage.googleapis.com/..."
+   │  ├─ [1]: "https://firebasestorage.googleapis.com/..."
+   │  └─ ...
+   ├─ updates: array (التحديثات)
+   │  └─ [0]: object
+   │     ├─ id: string (معرف فريد للتحديث)
+   │     ├─ title: string ("رفع الواجهة الأولى")
+   │     ├─ status: string ("منجز")
+   │     ├─ note: string (وصف التحديث)
+   │     ├─ date: string (ISO format: "2026-06-11T09:30:00.000Z")
+   │     └─ images: array (صور التحديث)
+   │        ├─ [0]: "https://firebasestorage.googleapis.com/..."
+   │        └─ ...
+   ├─ createdAt: string (ISO: "2026-06-11T08:00:00.000Z")
+   ├─ updatedAt: string (ISO: "2026-06-11T09:30:00.000Z")
+   └─ createdBy: string (Firebase UID من Authentication)
+
+مثال JSON:
+============
+
+{
+  "id": "proj_1234567890",
+  "slug": "smart-home",
+  "title": "مشروع البيت الذكي",
+  "category": "أنظمة ذكية",
+  "status": "قيد التنفيذ",
+  "progress": 68,
+  "summary": "واجهة متابعة واضحة",
+  "description": "مشروع البيت الذكي مع التحكم عن بعد...",
+  "coverImage": "https://firebasestorage.googleapis.com/v0/b/devhub-smart-home.appspot.com/o/images%2F1234567890_cover.jpg?alt=media&token=xyz",
+  "gallery": [
+    "https://firebasestorage.googleapis.com/v0/b/devhub-smart-home.appspot.com/o/images%2F1234567890_1.jpg?alt=media&token=abc",
+    "https://firebasestorage.googleapis.com/v0/b/devhub-smart-home.appspot.com/o/images%2F1234567890_2.jpg?alt=media&token=def"
+  ],
+  "updates": [
+    {
+      "id": "update_1623216000",
+      "title": "رفع الواجهة الأولى للمشروع",
+      "status": "منجز",
+      "note": "تم تجهيز البنية الأولى...",
+      "date": "2026-06-11T09:30:00.000Z",
+      "images": [
+        "https://firebasestorage.googleapis.com/v0/b/devhub-smart-home.appspot.com/o/updates%2F1623216000_1.jpg?alt=media&token=ghi"
+      ]
+    },
+    {
+      "id": "update_1623129600",
+      "title": "تجهيز مسار الصور",
+      "status": "قيد التنفيذ",
+      "note": "أضفنا نظام رفع الصور...",
+      "date": "2026-06-10T08:10:00.000Z",
+      "images": []
+    }
+  ],
+  "createdAt": "2026-06-10T08:00:00.000Z",
+  "updatedAt": "2026-06-11T09:30:00.000Z",
+  "createdBy": "firebase-uid-12345"
+}
+
+العمليات في Firebase:
+====================
+
+إضافة مشروع جديد:
+```javascript
+await db.collection("projects").add({
+  id: "unique-id",
+  slug: "my-project",
+  title: "عنوان المشروع",
+  // ...
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+  createdBy: currentUser.uid
+});
+```
+
+إضافة تحديث (arrayUnion):
+```javascript
+await db.collection("projects").doc(projectId).update({
+  updates: firebase.firestore.FieldValue.arrayUnion({
+    id: "update_" + Date.now(),
+    title: "عنوان التحديث",
+    status: "منجز",
+    note: "وصف",
+    date: new Date().toISOString(),
+    images: []
+  }),
+  updatedAt: new Date().toISOString()
+});
+```
+
+تعديل مشروع:
+```javascript
+await db.collection("projects").doc(projectId).update({
+  title: "عنوان جديد",
+  progress: 75,
+  updatedAt: new Date().toISOString()
+});
+```
+
+حذف مشروع:
+```javascript
+await db.collection("projects").doc(projectId).delete();
+```
+
+الاستماع للتغييرات (Real-time):
+```javascript
+db.collection("projects")
+  .orderBy("createdAt", "desc")
+  .onSnapshot(snapshot => {
+    snapshot.forEach(doc => {
+      console.log("Project:", doc.data());
+    });
+  });
+```
+
+🔍 البحث في Firestore:
+====================
+
+للبحث عن مشروع بـ slug:
+```javascript
+db.collection("projects")
+  .where("slug", "==", "smart-home")
+  .limit(1)
+  .get()
+```
+
+للبحث عن حالة معينة:
+```javascript
+db.collection("projects")
+  .where("status", "==", "قيد التنفيذ")
+  .orderBy("updatedAt", "desc")
+  .get()
+```
+
+⚠️ ملاحظات مهمة:
+==============
+
+1. Timestamps يجب تكون ISO strings (من app.js):
+   "2026-06-11T09:30:00.000Z"
+
+2. arrayUnion يضيف عنصر جديد (لا يستبدل):
+   - استخدمه لـ updates و gallery
+
+3. المستخدم الحالي يُعرّف بـ:
+   firebase.auth().currentUser.uid
+
+4. كل عملية كتابة تتحقق من:
+   request.auth != null (مسجل دخول)
+
+5. الصور URLs طويلة جداً لكن صحيحة:
+   https://firebasestorage.googleapis.com/v0/b/...
+
+✅ الخلاصة:
+=========
+
+Firestore تعطيك:
+✅ تخزين منظم بسيط
+✅ queries سهلة
+✅ Real-time updates
+✅ مزامنة تلقائية
+✅ Offline support
+
+كل البيانات تُحفظ سحابياً وتتزامن فوراً! 🚀

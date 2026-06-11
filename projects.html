@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevHub | المشاريع</title>
+  <meta name="description" content="صفحة تعرض جميع المشاريع بشكل منظم، وكل مشروع له صفحة مستقلة مع الصور والتحديثات.">
+  <meta name="theme-color" content="#08131f">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+  <!-- Firebase Config & Service -->
+  <script defer src="firebase-config.js"></script>
+  <script defer src="firebase-service.js"></script>
+  <!-- App with Firebase -->
+  <script defer src="app-firebase.js"></script>
+</head>
+<body data-page="projects" class="public-shell">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="DevHub">
+        <span class="brand-mark">D</span>
+        <span>
+          <strong>DevHub</strong>
+          <small>صفحة المشاريع</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">القائمة</button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="projects.html" class="active">المشاريع</a>
+        <a href="admin.html" class="nav-cta">مساحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="container page-head">
+      <span class="eyebrow">صفحة المشاريع</span>
+      <h1>تصفحي المشاريع براحتك، وكل مشروع يفتح في صفحته الخاصة</h1>
+      <p>هذه الصفحة مخصصة للمشاهدة والتنقل فقط. لا يوجد فيها نشر ولا تعديل، وكل بطاقة تقود إلى صفحة مستقلة للمشروع.</p>
+    </section>
+
+    <section class="container section">
+      <div class="project-toolbar glass-card">
+        <div class="search-field">
+          <label class="sr-only" for="projects-search">ابحثي في المشاريع</label>
+          <input id="projects-search" type="search" placeholder="ابحثي بالعنوان أو التصنيف أو الحالة">
+        </div>
+        <div id="projects-filters" class="project-filters" aria-label="تصفية المشاريع">
+          <button class="filter-button is-active" type="button" data-project-filter="all">الكل</button>
+          <button class="filter-button" type="button" data-project-filter="قيد التنفيذ">قيد التنفيذ</button>
+          <button class="filter-button" type="button" data-project-filter="منجز">منجز</button>
+          <button class="filter-button" type="button" data-project-filter="مراجعة">مراجعة</button>
+          <button class="filter-button" type="button" data-project-filter="متوقف مؤقتًا">متوقف مؤقتًا</button>
+        </div>
+        <p id="projects-results" class="project-results muted" aria-live="polite">سيتم عرض كل المشاريع هنا.</p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>DevHub - استعراض المشاريع بدون صلاحية نشر</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="إغلاق المعاينة">×</button>
+      <img id="lightbox-image" src="" alt="">
+      <div class="lightbox-meta">
+        <div>
+          <strong id="lightbox-title">صورة المشروع</strong>
+          <p id="lightbox-caption">معاينة تفصيلية للصورة المختارة.</p>
+        </div>
+        <span class="lightbox-hint">اضغط خارج النافذة أو على زر الإغلاق</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

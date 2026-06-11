@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevHub | المشروع</title>
+  <meta name="description" content="صفحة مستقلة للمشروع تحتوي على الصور والتحديثات والملخصات الخاصة به.">
+  <meta name="theme-color" content="#08131f">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+  <!-- Firebase Config & Service -->
+  <script defer src="firebase-config.js"></script>
+  <script defer src="firebase-service.js"></script>
+  <!-- App with Firebase -->
+  <script defer src="app-firebase.js"></script>
+</head>
+<body data-page="project" class="public-shell project-page">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="DevHub">
+        <span class="brand-mark">D</span>
+        <span>
+          <strong>DevHub</strong>
+          <small>تفاصيل المشروع</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">القائمة</button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="projects.html" class="active">المشاريع</a>
+        <a href="admin.html" class="nav-cta">مساحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="project-shell" class="page-shell"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>DevHub - صفحة المشروع الخاصة</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="إغلاق المعاينة">×</button>
+      <img id="lightbox-image" src="" alt="">
+      <div class="lightbox-meta">
+        <div>
+          <strong id="lightbox-title">صورة المشروع</strong>
+          <p id="lightbox-caption">معاينة تفصيلية للصورة المختارة.</p>
+        </div>
+        <span class="lightbox-hint">اضغط خارج النافذة أو على زر الإغلاق</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevHub | الرئيسية</title>
+  <meta name="description" content="أهلاً بك في DevHub، المنصة الرسمية لعرض وتوثيق مشاريعي التقنية مع تحديثات مستمرة وتفاصيل كاملة لكل مشروع.">
+  <meta name="theme-color" content="#08131f">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+  <!-- Firebase Config & Service -->
+  <script defer src="firebase-config.js"></script>
+  <script defer src="firebase-service.js"></script>
+  <!-- App with Firebase -->
+  <script defer src="app-firebase.js"></script>
+</head>
+<body data-page="home" class="public-shell home-page">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="DevHub">
+        <span class="brand-mark">D</span>
+        <span>
+          <strong>DevHub</strong>
+          <small>منصة المشاريع والتحديثات</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">القائمة</button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="projects.html">المشاريع</a>
+        <a href="admin.html" class="nav-cta">مساحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="container hero">
+      <article class="hero-copy glass-card">
+        <span class="eyebrow">أهلاً بك في DevHub</span>
+        <h1>المنصة الرسمية لعرض وتوثيق مشاريعي التقنية</h1>
+        <p>هنا أشارك أحدث التطويرات والإنجازات والتجارب البرمجية في مكان واحد، مع تحديثات مستمرة وتفاصيل كاملة لكل مشروع.</p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="projects.html">استعرض المشاريع</a>
+          <a id="home-latest-project-link" class="button button-secondary" href="project.html?slug=smart-home">افتح آخر مشروع</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong id="home-project-count">0</strong>
+            <span>مشروع منشور</span>
+          </div>
+          <div class="stat-card">
+            <strong id="home-update-count">0</strong>
+            <span>تحديث ظاهر للزائر</span>
+          </div>
+          <div class="stat-card">
+            <strong>نشر خاص</strong>
+            <span>الإدارة لا تظهر للعميل</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="hero-card glass-card">
+        <div class="card-head">
+          <span>آخر تحديث منشور</span>
+          <span class="live-pill">Live</span>
+        </div>
+        <div id="latest-update"></div>
+      </aside>
+    </section>
+
+    <section class="container section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow eyebrow-inline">كل مشروع في مساحته الخاصة</span>
+          <h2>عرض منظم، وصور واضحة، وتحديثات منفصلة لكل مشروع</h2>
+        </div>
+        <p>الموقع مصمم ليعرض المشروع بشكل احترافي ويمنح كل تجربة مساحتها الخاصة، مع تنقل سلس بين الصفحات وتفاصيل مرتبة للزائر.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="info-card">
+          <h3>واجهة الزائر</h3>
+          <p>واجهة عرض سلسة ومرتبة تشرح المشروع بوضوح، وتسمح للزائر بالتصفح من غير أي أدوات تعديل.</p>
+        </article>
+        <article class="info-card">
+          <h3>صفحة المشروع</h3>
+          <p>كل مشروع له صفحته المستقلة، وفيها معرض صور وتحديثات وملخص يوضح كل جديد بشكل احترافي.</p>
+        </article>
+        <article class="info-card">
+          <h3>لوحة الإدارة</h3>
+          <p>منطقة خاصة لإدارة المشاريع ورفع الصور وإضافة التحديثات من مكان واحد وبشكل منفصل تمامًا عن الزائر.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow eyebrow-inline">آخر مشروع</span>
+          <h2>آخر مشروع مضاف في DevHub</h2>
+        </div>
+        <p>الصفحة تعرض آخر مشروع تم نشره مع صورة غلاف، وصور إضافية، وتحديثات مرتبة داخل صفحة مستقلة.</p>
+      </div>
+
+      <article id="featured-project" class="project-card project-card-featured"></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>DevHub - واجهة عامة للعرض والمتابعة</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="إغلاق المعاينة">×</button>
+      <img id="lightbox-image" src="" alt="">
+      <div class="lightbox-meta">
+        <div>
+          <strong id="lightbox-title">صورة المشروع</strong>
+          <p id="lightbox-caption">معاينة تفصيلية للصورة المختارة.</p>
+        </div>
+        <span class="lightbox-hint">اضغط خارج النافذة أو على زر الإغلاق</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
